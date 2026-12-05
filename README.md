@@ -18,3 +18,16 @@ The development setup is streamlined to keep things simple and efficient. With t
 Ultimately, Voxelcraft represents a creative outlet for building a personalized spin on a beloved gaming concept. It stands as an independent endeavor focused on delivering a lightweight, customized experience without corporate backing or complex commercial layers. It's all about keeping things fun, lightweight, and true to the creator's vision.
 
 License Information: No License. Because this project uses No license, copyright laws automatically apply by default. This means that even though the code is visible to the public, other people only have the legal right to read and look at it. Nobody else is allowed to copy, change, share, or use this code to make their own projects unless I, the owner, give them direct permission. If you want to send me any ideas, let me know in my Discord (https://discord.com/channels/1483591653318066372/1483591654123241493) and/or send me a pull request. 
+
+
+## Cloudflare deployment
+
+The repository includes a Cloudflare Workers configuration in `wrangler.jsonc` and a static-assets Worker entrypoint in `worker.js`. The configured bindings are:
+
+- D1 database: `voxelcraft-prod` (`VOXELCRAFT_DB`)
+- KV namespace: `voxelcraft-cache` (`VOXELCRAFT_CACHE`)
+- D1 schema migration: `migrations/0001_initial.sql`
+
+R2 is intentionally not listed in the deployment configuration yet because Cloudflare returned error 10042 and requires R2 to be enabled from the account Dashboard first. Once R2 is enabled, create the `voxelcraft-assets` bucket and add its binding as `VOXELCRAFT_ASSETS`.
+
+The available Cloudflare connector in this task can provision D1 and KV, but it cannot deploy a Worker or complete the account-level R2 activation. After enabling R2 and authenticating Wrangler, deploy with `npx wrangler deploy` from the repository root.

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "voxelcraft",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site"
+  },
+  "d1_databases": [
+    {
+      "binding": "VOXELCRAFT_DB",
+      "database_name": "voxelcraft-prod",
+      "database_id": "9c99c4c7-29eb-45a7-97ec-ec0dc77d92a7",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "VOXELCRAFT_CACHE",
+      "id": "26ee412be4ed4301a266a01181175a24"
+    }
+  ]
+}
