@@ -32,12 +32,12 @@ function updateCameraRotation(e) {
 
     // e.movementX and e.movementY give raw mouse deltas, not absolute positions
     const sensitivity = 0.002; // Adjust this to match your preferred Roblox or Minecraft look speed
-    
+
     cameraYaw += e.movementX * sensitivity;
     cameraPitch -= e.movementY * sensitivity;
 
     // Clamp vertical looking so the player can't flip upside down (90 degrees max up/down)
-    const maxPitch = Math.PI / 2 - 0.05; 
+    const maxPitch = Math.PI / 2 - 0.05;
     if (cameraPitch > maxPitch) cameraPitch = maxPitch;
     if (cameraPitch < -maxPitch) cameraPitch = -maxPitch;
 }
