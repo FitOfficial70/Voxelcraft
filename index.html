@@ -328,7 +328,7 @@
         </div>
         <section class="menu-screen" id="home-screen">
             <h1 class="menu-title">VOXELCRAFT</h1>
-            <p id="menu-version">2.0.0.0</p>
+            <p id="menu-version">2.8.4.0</p>
             <p class="menu-subtitle">Build a world of your own.</p>
             <div class="menu-actions">
                 <button class="menu-btn" id="open-play-btn">PLAY</button>
@@ -1271,12 +1271,21 @@
         document.getElementById('open-settings-btn').addEventListener('click', () => showMenuScreen('settings-screen'));
         const fullscreenButton = document.getElementById('fullscreen-btn');
         function updateFullscreenButton() {
-            fullscreenButton.textContent = document.fullscreenElement ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
+            const isFullscreen = Boolean(document.fullscreenElement);
+            fullscreenButton.textContent = isFullscreen ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
+            fullscreenButton.disabled = !isFullscreen && document.fullscreenEnabled === false;
         }
         fullscreenButton.addEventListener('click', async () => {
+            const canEnterFullscreen = document.fullscreenEnabled !== false && typeof document.documentElement.requestFullscreen === 'function';
+            const canExitFullscreen = typeof document.exitFullscreen === 'function';
             try {
-                if (document.fullscreenElement) await document.exitFullscreen();
-                else await document.documentElement.requestFullscreen();
+                if (document.fullscreenElement) {
+                    if (!canExitFullscreen) throw new Error('Fullscreen exit is unavailable.');
+                    await document.exitFullscreen();
+                } else {
+                    if (!canEnterFullscreen) throw new Error('Fullscreen is unavailable in this browser or context.');
+                    await document.documentElement.requestFullscreen();
+                }
             } catch (error) {
                 window.alert(`Fullscreen is unavailable: ${error.message || error}`);
             }
